@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COSMOS ESI</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0b0c10;
+            color: #c5c6c7;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        
+        header {
+            
+            display: flex;
+            align-items: center; 
+            justify-content: center; 
+            gap: 30px; 
+            padding: 40px 20px;
+            background: linear-gradient(to bottom, #1f2833, #0b0c10);
+            border-bottom: 2px solid #45a29e;
+        }
+
+        
+        .user-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%; 
+            object-fit: cover; 
+            border: 4px solid #45a29e; 
+            box-shadow: 0 0 25px rgba(69, 162, 158, 0.6); 
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header-text h1 {
+            margin: 0;
+            font-size: 2.5em;
+            color: #66fcf1;
+        }
+
+        .header-text p {
+            margin: 10px 0 0 0;
+            font-size: 1.2em;
+            color: #c5c6c7;
+        }
+
+         
+
+
+        h2, h3 {
+            color: #66fcf1;
+            margin-bottom: 15px;
+        }
+
+        
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+            text-align: center;
+            background-color: #1f2833;
+            margin: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        nav li {
+            display: inline-block;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 1.1em;
+            font-weight: bold;
+            padding: 15px 20px;
+            display: block;
+            transition: all 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #45a29e;
+            color: #0b0c10;
+        }
+
+        
+        section {
+            padding: 60px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            border-bottom: 1px solid #1f2833;
+        }
+
+        
+        .cards-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card {
+            background-color: #1f2833;
+            padding: 25px;
+            border-radius: 15px;
+            width: 280px;
+            border: 1px solid #45a29e;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        
+        table {
+            width: 100%;
+            max-width: 900px;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background-color: #1a1a2e;
+            color: #e94560;
+            box-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            background-color: #16213e;
+            padding: 15px;
+            font-size: 1.1em;
+            border-bottom: 2px solid #e94560;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #444;
+            color: #fff;
+        }
+
+        tr:hover {
+            background-color: #0f3460;
+        }
+
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 15px;
+            border: 2px solid #45a29e;
+            box-shadow: 0 0 15px rgba(102, 252, 241, 0.2);
+            height: 200px;
+            background-color: #000; 
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            display: block; 
+        }
+
+        .gallery-item img:hover {
+            transform: scale(1.1);
+            cursor: pointer;
+        }
+
+        
+        .btn-contact {
+            background: linear-gradient(45deg, #ff00cc, #333399);
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            border: 2px solid white;
+            box-shadow: 0 0 15px #ff00cc;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+        
+        .btn-contact:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px #ff00cc;
+        }
+
+        
+        footer {
+            text-align: center;
+            padding: 40px;
+            background-color: #050505;
+            color: #444;
+            font-family: monospace;
+            border-top: 1px solid #1f2833;
+        }
+
+        .qr-section {
+            background-color: #1f2833;
+            padding: 20px;
+            margin: 20px auto;
+            width: fit-content;
+            border-radius: 15px;
+            border: 1px solid #45a29e;
+        }
+
+        .qr-section p {
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .qr-code-img {
+            border: 5px solid white;
+            border-radius: 5px;
+        }
+
+        .scroll-top {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .scroll-top a {
+            color: #66fcf1;
+            text-decoration: none;
+            font-size: 1.2em;
+            padding: 10px;
+            border: 1px solid #66fcf1;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body id="top">
+
+    <header>
+        <img src="me.jpeg"Photo de profil" class="user-photo">
+        
+        <div class="header-text">
+            <h1>Vers l'Infini et l'Au-delà</h1>
+            <p>Explorateur du Cosmos</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#merveilles">Merveilles</a></li>
+            <li><a href="#planetes">Planètes</a></li>
+            <li><a href="#missions">Missions</a></li>
+            <li><a href="#galerie">Galerie</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="merveilles">
+            <h2>Les Merveilles du Cosmos</h2>
+            <div class="cards-container">
+                <article class="card">
+                    <h3>Les Trous Noirs</h3>
+                    <p>Ces monstres gravitationnels sont si denses que rien ne peut s'en échapper. Ils déforment l'espace et le temps autour d'eux.</p>
+                </article>
+                <article class="card">
+                    <h3>Les Supernovas</h3>
+                    <p>La mort spectaculaire d'une étoile massive. Une explosion qui brille plus fort qu'une galaxie entière pendant un bref instant.</p>
+                </article>
+                <article class="card">
+                    <h3>Les Galaxies</h3>
+                    <p>Des îles cosmiques contenant des milliards d'étoiles. Les observer, c'est voir le passé de notre Univers.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="planetes">
+            <h2>Système Solaire Complet</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Planète</th>
+                        <th>Type</th>
+                        <th>Dist. (UA)</th>
+                        <th>Lunes</th>
+                        <th>Gravité</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Mercure</td>
+                        <td>Tellurique</td>
+                        <td>0.39</td>
+                        <td>0</td>
+                        <td>3.7 m/s²</td>
+                    </tr>
+                    <tr>
+                        <td>Vénus</td>
+                        <td>Tellurique</td>
+                        <td>0.72</td>
+                        <td>0</td>
+                        <td>8.9 m/s²</td>
+                    </tr>
+                    <tr>
+                        <td>Terre</td>
+                        <td>Tellurique</td>
+                        <td>1</td>
+                        <td>1</td>
+                        <td>9.8 m/s²</td>
+                    </tr>
+                    <tr>
+                        <td>Mars</td>
+                        <td>Tellurique</td>
+                        <td>1.5</td>
+                        <td>2</td>
+                        <td>3.7 m/s²</td>
+                    </tr>
+                    <tr>
+                        <td>Jupiter</td>
+                        <td>Gazeuse</td>
+                        <td>5.2</td>
+                        <td>95</td>
+                        <td>24.8 m/s²</td>
+                    </tr>
+                    <tr>
+                        <td>Saturne</td>
+                        <td>Gazeuse</td>
+                        <td>9.5</td>
+                        <td>146</td>
+                        <td>10.4 m/s²</td>
+                    </tr>
+                    <tr>
+                        <td>Uranus</td>
+                        <td>Glace</td>
+                        <td>19.2</td>
+                        <td>27</td>
+                        <td>8.7 m/s²</td>
+                    </tr>
+                    <tr>
+                        <td>Neptune</td>
+                        <td>Glace</td>
+                        <td>30.1</td>
+                        <td>14</td>
+                        <td>11.1 m/s²</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="missions">
+            <h2>Prochaines Missions</h2>
+            <p>La colonisation de Mars est prévue pour les années 2030. La NASA, en collaboration avec des entreprises privées comme SpaceX, prépare activement l'arrivée de l'homme sur Mars. Cette ambition repose sur la stratégie "Moon to Mars" (de la Lune vers Mars), qui utilise le programme Artemis comme terrain d'entraînement pour tester les technologies de survie et les habitats en milieu hostile avant le grand voyage.</p>
+        </section>
+
+        <section id="galerie">
+            <h2>Galerie Spatiale</h2>
+            <div class="gallery-grid">
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=600&auto=format&fit=crop" alt="Nébuleuse">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1541873676-a18131494184?q=80&w=600&auto=format&fit=crop" alt="Astronaute">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1517976487492-5750f3195933?q=80&w=600&auto=format&fit=crop" alt="Fusée">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=600&auto=format&fit=crop" alt="Terre">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://www.sciencesetavenir.fr/assets/img/2023/12/26/cover-r4x3w1200-658a9fd092f95-hubble-saturn-oct2023-stsci-01hgxc6bfxwq6kfgxbptrn6mcq-copie.jpg" alt="Saturne">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://trustmyscience.com/wp-content/uploads/2021/08/astronomes-auraient-repere-nouveau-bras-spiral-galaxie-couv.jpg.webp" alt="Galaxie">
+                </div>
+
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Rejoignez l'équipage</h2>
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="mailto:hassan.tijami@esi.ac.ma" class="btn-contact">
+                    Envoyer un signal
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <div class="scroll-top">
+        <a href="#top">▲ Décollage</a>
+    </div>
+
+    <footer>
+        <p>© 2026 -  COSMOS ESI. Tous droits réservés.</p>
+        
+        <div class="qr-section">
+            <p>Scannez pour voir le Github :</p>
+            <img class="qr-code-img" src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://github.com/hassantijami12345-byte?tab=repositories" alt="QR Code Github">
+        </div>
+
+        <pre style="font-family: monospace; color: #e94560;">
+  _____ ____  _____ __  __  ____  _____ 
+ / ____/ __ \/  ___|  \/  |/ __ \/  ___|
+| |   | |  | |___ \| \  / | |  | |___ \ 
+| |___| |__| |___) | |\/| | |__| |___) |
+ \_____\____//____/|_|  |_|\____//____/ 
+</pre>
+    </footer>
+
+</body>
+</html>
